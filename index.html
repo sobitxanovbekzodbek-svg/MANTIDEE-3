@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MANTIDEE — AI Video Menyu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Warm Ambient Edge Glows (matching reference) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-left"></div>
+    <div class="ambient-orb orb-right"></div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Main Framed App Shell -->
+  <div class="menu-shell">
+    <!-- Top Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#spotlight" class="brand" aria-label="Mantidee menyu">
+          <span class="brand-emblem">
+            <img class="brand-logo-img" src="assets/mantidee-logo.jpg" alt="MANTIDEE logotipi" />
+          </span>
+          <span class="brand-wordmark">
+            <span class="brand-name">MANTIDEE</span>
+            <span class="brand-sub">Uyg'ur va milliy taomlar</span>
+          </span>
+        </a>
+
+        <div class="header-center">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="menuSearch" type="search" placeholder="Taom qidirish..." />
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="themeToggleBtn" class="pill-btn pill-btn--dark" type="button" title="Yorug' / Tungi mavzu">
+            <span id="themeToggleIcon">☀</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell-main">
+      <!-- Breadcrumb (just like reference) -->
+      <nav class="breadcrumb" aria-label="Tanlangan taom yo'li">
+        <span>Menyu</span>
+        <span class="bc-arrow">→</span>
+        <span id="spotlightCategory">Manti</span>
+        <span class="bc-arrow">→</span>
+        <strong id="spotlightBreadcrumbName">Go'shtli Manti</strong>
+      </nav>
+
+      <!-- Featured Spotlight Card (matching reference centerpiece) -->
+      <section id="spotlight" class="spotlight-card" aria-label="Tanlangan taom">
+        <div class="spotlight-media">
+          <img id="spotlightPhoto" class="spotlight-photo" src="assets/manti-classic.jpg" alt="Go'shtli Manti" />
+          <canvas id="spotlightCanvas" class="spotlight-canvas" width="640" height="460"></canvas>
+          <div class="spotlight-media-hud">
+            <span class="ai-badge" id="spotlightBadge">✦ AI VIDEO · Steamed 4K</span>
+            <span id="spotlightTimecode" class="timecode mono">00:00 / 00:12</span>
+          </div>
+        </div>
+
+        <div class="spotlight-info">
+          <h1 id="spotlightTitle" class="spotlight-title">Go'shtli Manti</h1>
+          <div class="spotlight-specs">
+            <div class="spec-box">
+              <span class="spec-label">NARXI</span>
+              <strong id="spotlightPrice" class="spec-val spec-val--amber">10 000 so'm</strong>
+              <span id="spotlightSubPrice" class="spotlight-subprice"></span>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">GRAMMI / PORSIYA</span>
+              <strong id="spotlightWeight" class="spec-val">1 dona (~90 gr)</strong>
+            </div>
+          </div>
+          <p id="spotlightDesc" class="spotlight-desc">
+            Issiq va mazali: pichoqda chopilgan mol/qo'y go'shti, piyoz va zira bilan bug'da pishirilgan klassik manti.
+          </p>
+          <div class="spotlight-prep">
+            <span class="prep-label">TAYYORLANISHI:</span>
+            <p id="spotlightPrep" class="prep-text">
+              Yupqa yoyilgan xamirga pichoqda chopilgan go'sht, piyoz va zira solinib 18 bukimda tugiladi va qasqonda bug'da 40 daqiqa pishiriladi.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Menu Cards Grid (matching reference bottom row) -->
+      <section id="menu" class="menu-section">
+        <div id="dishGrid" class="dish-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span><strong>MANTIDEE</strong> — Uyg'ur va Milliy Taomlar</span>
+        <span>Tel: <strong>94 016-01-01</strong></span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Fullscreen AI Video Cinema Modal -->
+  <div id="videoModal" class="modal-backdrop" hidden aria-modal="true" role="dialog" aria-labelledby="modalDishTitle">
+    <div class="video-modal">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="ai-badge"><span class="ai-spark">✦</span> AI VIDEO STUDIO · 4K 60FPS</span>
+          <h3 id="modalDishTitle" class="modal-dish-title">Go'shtli Manti</h3>
+        </div>
+        <button id="closeVideoModal" class="icon-close" type="button" aria-label="Yopish">✕</button>
+      </div>
+
+      <div class="modal-stage">
+        <canvas id="modalVideoCanvas" width="960" height="540"></canvas>
+        <div class="modal-telemetry">
+          <div class="telemetry-pill">
+            <span class="t-label">BUG' HARORATI</span>
+            <span id="telemetryTemp" class="t-val mono">98.5°C</span>
+          </div>
+          <div class="telemetry-pill">
+            <span class="t-label">TURI / PORSIYA</span>
+            <span id="telemetryPleats" class="t-val mono">18 bukim</span>
+          </div>
+          <div class="telemetry-pill">
+            <span class="t-label">AI MODEL</span>
+            <span id="telemetryModel" class="t-val mono">Mantide-Veo v2</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-controls">
+        <button id="modalPlayPauseBtn" class="ctrl-btn" type="button" aria-label="Ijro / Pauza">
+          <span id="modalPlayIcon">❚❚</span>
+        </button>
+        <button id="modalRestartBtn" class="ctrl-btn" type="button" title="Qaytadan boshlash">↺</button>
+
+        <div class="scrubber-wrap">
+          <input id="modalScrubber" type="range" min="0" max="12000" value="0" aria-label="Video vaqti" />
+          <span id="modalTimecode" class="mono timecode-dark">00:00 / 00:12</span>
+        </div>
+
+        <button id="modalSoundBtn" class="ctrl-btn sound-btn" type="button" title="Bug' va qovurilish ovozi">
+          🔇 Ovoz
+        </button>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-prompt-box">
+          <span class="prompt-label">AI VIDEO PROMPT:</span>
+          <p id="modalPromptText" class="prompt-text"></p>
+        </div>
+        <div class="modal-buy-box">
+          <span id="modalDishPrice" class="modal-price">10 000 so'm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
